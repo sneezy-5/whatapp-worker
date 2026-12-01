@@ -8,7 +8,9 @@ services:
       - path: .env
         required: false
     environment:
-      RABBITMQ_URL: amqp://guest:guest@213.199.54.136:5672
+      # Jamais en dur : fourni par .env ou par l'environnement du shell
+      # (set -a; . /root/.secrets; set +a avant le déploiement).
+      RABBITMQ_URL: "${RABBITMQ_URL:?RABBITMQ_URL manquant}"
       NODE_ENV: production
       WAHA_IMAGE: devlikeapro/waha:latest
       WAHA_ENGINE: WEBJS

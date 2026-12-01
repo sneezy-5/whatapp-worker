@@ -45,7 +45,7 @@ cp .env.example .env
 WORKER_ID=1
 WORKER_NAME="WhatsApp Worker 1"
 
-RABBITMQ_URL=amqp://guest:guest@localhost:5672
+RABBITMQ_URL=amqp://admin:CHANGE_ME@localhost:5672
 
 WAHA_IMAGE=devlikeapro/waha:latest
 DOCKER_NETWORK=waha-network
@@ -203,7 +203,10 @@ docker build -t whatsapp-worker:latest -f DockerFile .
 
 ### Lancer avec Docker Compose
 
+`RABBITMQ_URL` n'est plus écrit en dur dans `docker-compose.yaml` : il doit venir de `.env` ou de l'environnement du shell. Sur le serveur, les mots de passe sont dans `/root/.secrets` (root uniquement) ; chargez-les avant chaque déploiement :
+
 ```bash
+set -a; . /root/.secrets; set +a
 docker compose up -d --build
 docker compose logs -f worker
 docker compose down

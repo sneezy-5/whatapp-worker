@@ -16,7 +16,9 @@ export const config = {
 
   // RabbitMQ
   rabbitmq: {
-    url: process.env.RABBITMQ_URL || 'amqp://guest:guest@213.199.54.136:5672',
+    // Pas de valeur par défaut : identifiants (admin) et hôte viennent de
+    // l'environnement (.env ou /root/.secrets). Vérifié dans worker.js.
+    url: process.env.RABBITMQ_URL,
     queues: {
       messageSend: process.env.QUEUE_MESSAGE_SEND || 'whatsapp.message.send',
       messageReceive: process.env.QUEUE_MESSAGE_RECEIVE || 'whatsapp.message.receive',

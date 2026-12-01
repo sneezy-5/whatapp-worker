@@ -19,6 +19,10 @@ class WhatsAppWorker {
       logger.info(`Starting WhatsApp Worker: ${config.worker.name} (${config.worker.id})`);
       logger.info(`Environment: ${config.env}`);
 
+      if (!config.rabbitmq.url) {
+        throw new Error('RABBITMQ_URL manquant : définissez-le dans .env ou chargez /root/.secrets');
+      }
+
       // Connect to RabbitMQ with explicit error handling
       logger.info('Connecting to RabbitMQ...');
       try {
